@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -696,7 +697,7 @@
       <div class="project-header">
         <div class="project-icon">🏥</div>
         <div class="project-links">
-          <a href="https://github.com/yuvrajbarnwal23" class="project-link" target="_blank" title="GitHub">↗</a>
+            <a href="https://github.com/yuvrajbarnwal23" class="project-link" target="_blank" rel="noopener noreferrer" title="GitHub">↗</a>
         </div>
       </div>
       <h3 class="project-name">Health Hub</h3>
@@ -710,7 +711,7 @@
       <div class="project-header">
         <div class="project-icon">🧭</div>
         <div class="project-links">
-          <a href="https://github.com/yuvrajbarnwal23" class="project-link" target="_blank" title="GitHub">↗</a>
+            <a href="https://github.com/yuvrajbarnwal23" class="project-link" target="_blank" rel="noopener noreferrer" title="GitHub">↗</a>
         </div>
       </div>
       <h3 class="project-name">Smart Career Advisor</h3>
@@ -725,7 +726,7 @@
       <div class="project-header">
         <div class="project-icon">🆘</div>
         <div class="project-links">
-          <a href="https://github.com/yuvrajbarnwal23" class="project-link" target="_blank" title="GitHub">↗</a>
+            <a href="https://github.com/yuvrajbarnwal23" class="project-link" target="_blank" rel="noopener noreferrer" title="GitHub">↗</a>
         </div>
       </div>
       <h3 class="project-name">Women Safety App</h3>
@@ -806,11 +807,11 @@
       <a href="mailto:yuvrajbarnwal23@gmail.com" class="contact-link">
         ✉ yuvrajbarnwal23@gmail.com
       </a>
-      <a href="https://linkedin.com/in/yuvrajbarnwal23" target="_blank" class="contact-link">
-        in LinkedIn
+      <a href="https://linkedin.com/in/yuvrajbarnwal23" target="_blank" rel="noopener noreferrer" class="contact-link">
+          in LinkedIn
       </a>
-      <a href="https://github.com/yuvrajbarnwal23" target="_blank" class="contact-link">
-        ⌥ GitHub
+      <a href="https://github.com/yuvrajbarnwal23" target="_blank" rel="noopener noreferrer" class="contact-link">
+          ⌥ GitHub
       </a>
       <a href="tel:+918509063330" class="contact-link">
         ☎ +91-8509063330
@@ -836,27 +837,30 @@
   let roleIdx = 0, charIdx = 0, deleting = false;
   const el = document.getElementById('typed');
 
-  function type() {
-    const current = roles[roleIdx];
-    if (!deleting) {
-      el.textContent = current.slice(0, charIdx + 1);
-      charIdx++;
-      if (charIdx === current.length) {
-        deleting = true;
-        setTimeout(type, 1800);
-        return;
+  // Guard the typing animation in case the element isn't present
+  if (el) {
+    function type() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        el.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(type, 1800);
+          return;
+        }
+      } else {
+        el.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
       }
-    } else {
-      el.textContent = current.slice(0, charIdx - 1);
-      charIdx--;
-      if (charIdx === 0) {
-        deleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-      }
+      setTimeout(type, deleting ? 50 : 80);
     }
-    setTimeout(type, deleting ? 50 : 80);
+    type();
   }
-  type();
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
